@@ -399,13 +399,9 @@ class SubObstruction:
     def get_visible_times(self, times: Sequence[float]) -> np.ndarray:
         """Returns a ndarray filtering all time steps when the SubObstruction is visible/not hidden."""
         ret = list()
-        hidden = False
         for time in times:
-            if time in self.show_times:
-                hidden = False
-            if time in self.hide_times:
-                hidden = True
-            if not hidden:
+            hidden = max((t for t in self.hide_times if t <= time), default=None)
+            if hidden is None or any(hidden < t <= time for t in self.show_times):
                 ret.append(time)
         return np.array(ret)
 

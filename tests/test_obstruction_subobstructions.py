@@ -24,3 +24,12 @@ def test_obstruction_keeps_multiple_subobstructions_per_mesh():
     bbox = obst.bounding_box
     assert bbox.x_start == 0
     assert bbox.x_end == 2
+
+
+def test_show_and_hide_between_output_times():
+    sub = SubObstruction((None,) * 6, (0, 1, 0, 1, 0, 1), Extent(0, 1, 0, 1, 0, 1), None)
+    sub._hide(0.437)
+    sub._show(1.25)
+    sub._hide(2.0)
+
+    assert list(sub.get_visible_times([0.0, 0.4, 0.5, 1.0, 1.5, 2.0, 2.5])) == [0.0, 0.4, 1.5]
